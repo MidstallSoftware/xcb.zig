@@ -235,9 +235,7 @@ pub fn build(b: *std.Build) !void {
             "Wrap.c",
             "Write.c",
         },
-        .flags = &.{
-            if (linkage == .dynamic) "-DHAVE_ARC4RANDOM_BUF" else "",
-        },
+        .flags = &.{},
     });
 
     libxdmcp.root_module.addIncludePath(xorgproto_upstream.path("include"));
@@ -266,7 +264,6 @@ fn cwdOutFile(b: *Build, run: *Build.Step.Run, basename: []const u8) Build.LazyP
 
     return .{ .generated = .{ .file = &output.generated_file } };
 }
-
 
 const xml_files = [_][]const u8{
     // "xcb.xsd",
