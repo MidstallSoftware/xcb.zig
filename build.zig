@@ -41,11 +41,10 @@ pub fn build(b: *std.Build) !void {
         .root_module = b.createModule(.{
             .target = target,
             .optimize = optimize,
+            .link_libc = true,
         }),
         .linkage = linkage,
     });
-
-    libxcb.linkLibC();
 
     const headers = b.addWriteFiles();
     const c_client_sources = b.addWriteFiles();
@@ -121,7 +120,7 @@ pub fn build(b: *std.Build) !void {
     _ = headers.addCopyFile(xcb_util_image_upstream.path("image/xcb_image.h"), "xcb/xcb_image.h");
     _ = headers.addCopyFile(xcb_util_image_upstream.path("image/xcb_pixel.h"), "xcb/xcb_pixel.h");
 
-    libxcb.addCSourceFiles(.{
+    libxcb.root_module.addCSourceFiles(.{
         .root = libxcb_upstream.path("."),
         .files = &.{
             "src/xcb_auth.c",
@@ -164,7 +163,7 @@ pub fn build(b: *std.Build) !void {
 
     libxcb_shm.root_module.linkLibrary(libxau.artifact("Xau"));
 
-    libxcb_shm.addCSourceFiles(.{
+    libxcb_shm.root_module.addCSourceFiles(.{
         .root = c_client_sources.getDirectory(),
         .files = &.{ "shm.c", "xinerama.c" },
     });
@@ -180,7 +179,7 @@ pub fn build(b: *std.Build) !void {
     });
 
     xcb_util.root_module.addIncludePath(headers.getDirectory());
-    xcb_util.addCSourceFiles(.{
+    xcb_util.root_module.addCSourceFiles(.{
         .root = xcb_util_upstream.path("src"),
         .files = &.{
             "atoms.c",
@@ -200,7 +199,7 @@ pub fn build(b: *std.Build) !void {
     });
 
     xcb_image.root_module.addIncludePath(headers.getDirectory());
-    xcb_image.addCSourceFiles(.{
+    xcb_image.root_module.addCSourceFiles(.{
         .root = xcb_util_image_upstream.path("image"),
         .files = &.{
             "xcb_image.c",
