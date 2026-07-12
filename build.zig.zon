@@ -1,31 +1,37 @@
 .{
-    .name = "xcb.zig",
-    .version = "0.1.16",
+    .name = .xcb,
+    .fingerprint = 0x48cfd8eae06c78ea,
+    .version = "0.1.17",
+    .minimum_zig_version = "0.14.0",
     .paths = .{""},
     .dependencies = .{
         .libxcb = .{
-            .url = "https://gitlab.freedesktop.org/xorg/lib/libxcb/-/archive/libxcb-1.16/libxcb-libxcb-1.16.tar.gz",
-            .hash = "1220c6c1f5516d0fe1ca72f5391f7f00f3114c0761cedeccbeeb5d8e7efaefc87fbc",
+            .url = "https://gitlab.freedesktop.org/xorg/lib/libxcb/-/archive/libxcb-1.17.0/libxcb-libxcb-1.17.0.tar.gz",
+            .hash = "N-V-__8AAPZxCQD7JyQLx0_D9J9dnkSoP7iziBVxreTgUqlj",
         },
         .xcbproto = .{
-            .url = "https://gitlab.freedesktop.org/xorg/proto/xcbproto/-/archive/xcb-proto-1.16.0/xcbproto-xcb-proto-1.16.0.tar.gz",
-            .hash = "122088858bfa13f990603440f3b13aa027abfa828de875497fcb58efd017fe0af6ea",
-        },
-        .libxau = .{
-            .url = "https://github.com/MidstallSoftware/libxau.zig/archive/a8adbbd1a687cb460dcb0356b973c740d6dc4c36.tar.gz",
-            .hash = "1220a0ccc00ff9ee2df9ae313345dd93af2a8876772f127e8bc5c90eca7bd2547c34",
+            .url = "https://gitlab.freedesktop.org/xorg/proto/xcbproto/-/archive/xcb-proto-1.17.0/xcbproto-xcb-proto-1.17.0.tar.gz",
+            .hash = "N-V-__8AAFnMDACdXT5YIakLgEMFZ-K7ZICgB18p8xKobHjk",
         },
         .@"xcb-util" = .{
             .url = "https://gitlab.freedesktop.org/xorg/lib/libxcb-util/-/archive/xcb-util-0.4.1/libxcb-util-xcb-util-0.4.1.tar.gz",
-            .hash = "1220096cb9b583a14b307609801d8a018a3babc9e608170afc521a0db4e437165c15",
+            .hash = "N-V-__8AAMqcAAAJbLm1g6FLMHYJgB2KAYo7q8nmCBcK_FIa",
         },
         .@"xcb-util-image" = .{
             .url = "https://gitlab.freedesktop.org/xorg/lib/libxcb-image/-/archive/xcb-util-image-0.4.1/libxcb-image-xcb-util-image-0.4.1.tar.gz",
-            .hash = "122092beed2990a3b55f6ad7984159e2e53ef2372ecd36d95deeda007ee3903a6797",
+            .hash = "N-V-__8AAIogAgCSvu0pkKO1X2rXmEFZ4uU-8jcuzTbZXe7a",
         },
         .clap = .{
-            .url = "https://github.com/MidstallSoftware/zig-clap/archive/2f0b4443b2a168e2ee545e595b104a9900bc3401.tar.gz",
-            .hash = "12201e606115ddfe830f1a585919bdebe27d2217114d05b03b617fc0f274218514d3",
+            .url = "https://github.com/Hejsil/zig-clap/archive/refs/tags/0.11.0.tar.gz",
+            .hash = "clap-0.11.0-oBajB-HnAQDPCKYzwF7rO3qDFwRcD39Q0DALlTSz5H7e",
+        },
+        .libxau = .{
+            .url = "https://github.com/PaNDa2code/libxau_zig/archive/0e129be42205a99d329b3737476a0dc828857779.tar.gz",
+            .hash = "libxau-1.0.11-kZh3fMiRAAAjO0giWUHQ2CR4jvq-6ThU46cz1eNx7ZnE",
+        },
+        .libXdmcp = .{
+            .url = "https://gitlab.freedesktop.org/xorg/lib/libxdmcp/-/archive/libXdmcp-1.1.5/libxdmcp-libXdmcp-1.1.5.tar.gz",
+            .hash = "N-V-__8AAHC7AgA7EvtCRM2pOGbGmSYsVrYJoTPjVbUX1_ue",
         },
     },
 }
